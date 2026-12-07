@@ -1,7 +1,7 @@
 import React, { Suspense, useState } from "react";
 import { TFunction } from "i18next";
 
-import { Box, TabPanel, TabPanels } from "@chakra-ui/react";
+import { Box, Card, TabPanel, TabPanels } from "@chakra-ui/react";
 import { Tabs, TabList, Tab } from "@chakra-ui/react";
 
 const GeneralTab = React.lazy(() => import("./general/GeneralTab"));
@@ -65,32 +65,49 @@ const TabsContainer = ({
     <>
       {/* General and by country TABS */}
       <Tabs colorScheme="teal" onChange={handleTabIndexChange}>
-        <TabList mb={6} display="flex" justifyContent="space-between">
-          <Box display="flex">
-            <Tab
-              color="gray.600"
-              fontWeight={`${tabIndex === 0 ? "bold" : "500"}`}
-            >
-              {t("general")}
-            </Tab>
-            <Tab
-              color="gray.600"
-              fontWeight={`${tabIndex === 1 ? "bold" : "500"}`}
-            >
-              {t("byCountry")}
-            </Tab>
-            <Tab
-              color="gray.600"
-              fontWeight={`${tabIndex === 2 ? "bold" : "500"}`}
-            >
-              {t("help")}
-            </Tab>
-          </Box>
-        </TabList>
+        <Card mb={4} borderRadius="14" overflow="hidden">
+          <TabList
+            px={3}
+            pt={1}
+            borderBottom="none"
+            display="flex"
+            justifyContent="space-between"
+          >
+            <Box display="flex" gap={1}>
+              <Tab
+                color="gray.600"
+                _selected={{ color: "teal.500", borderColor: "teal.500", fontWeight: "700" }}
+                _focusVisible={{ boxShadow: "none" }}
+                fontWeight={`${tabIndex === 0 ? "700" : "600"}`}
+                py={3}
+              >
+                {t("general")}
+              </Tab>
+              <Tab
+                color="gray.600"
+                _selected={{ color: "teal.500", borderColor: "teal.500", fontWeight: "700" }}
+                _focusVisible={{ boxShadow: "none" }}
+                fontWeight={`${tabIndex === 1 ? "700" : "600"}`}
+                py={3}
+              >
+                {t("byCountry")}
+              </Tab>
+              <Tab
+                color="gray.600"
+                _selected={{ color: "teal.500", borderColor: "teal.500", fontWeight: "700" }}
+                _focusVisible={{ boxShadow: "none" }}
+                fontWeight={`${tabIndex === 2 ? "700" : "600"}`}
+                py={3}
+              >
+                {t("help")}
+              </Tab>
+            </Box>
+          </TabList>
+        </Card>
         <TabPanels>
           {/* General tab */}
           {/* Dashboard data header */}
-          <TabPanel>
+          <TabPanel p={0}>
             <GeneralTab
               data={data}
               scopeLabels={scopeLabels}
@@ -110,7 +127,7 @@ const TabsContainer = ({
           </TabPanel>
 
           {/* By country tab */}
-          <TabPanel>
+          <TabPanel p={0}>
             {isByCountryLoaded ? (
               <Suspense fallback={<Loading />}>
                 <ByCountryTab
@@ -128,7 +145,7 @@ const TabsContainer = ({
           </TabPanel>
 
           {/* Help tab */}
-          <TabPanel bgColor='white' borderRadius='8px'>
+          <TabPanel p={6} bgColor="white" borderRadius="14px" border="1px solid" borderColor="gray.300">
             <HelpTab/>
           </TabPanel>
         </TabPanels>

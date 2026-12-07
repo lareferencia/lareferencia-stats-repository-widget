@@ -24,12 +24,12 @@ export const HelpTab = () => {
 
   return (
     <Box minH="100%">
-      <Box mt="8" >
+      <Box>
         <SectionTitle>{t("help-general-title")}</SectionTitle>
         <GeneralTabInfogram />
       </Box>
 
-      <Box mt="10">
+      <Box mt="8">
         <SectionTitle>{t("help-country-title")}</SectionTitle>
         <ByCountryTabInfogram />
       </Box>

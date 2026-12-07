@@ -31,10 +31,10 @@ const StepButton = ({
   subtitle: string;
   color: string;
 }) => (
-  <AccordionButton _hover={{ bg: "gray.50" }} borderRadius="12" px="4" py="3">
+  <AccordionButton _hover={{ bg: "gray.50" }} borderRadius="14" px="4" py="3">
     <Box display="flex" alignItems="center" gap="4" flex="1" textAlign="left">
       <Box
-        bg={color}
+        bg={`${color}.500`}
         color="white"
         borderRadius="full"
         w="36px"
@@ -53,12 +53,12 @@ const StepButton = ({
         <Text fontWeight="700" fontSize="0.9rem" color="gray.800" lineHeight="1.2">
           {title}
         </Text>
-        <Text fontSize="0.72rem" color="gray.400" lineHeight="1.3" mt="0.5">
+        <Text fontSize="0.78rem" color="gray.600" lineHeight="1.3" mt="0.5">
           {subtitle}
         </Text>
       </Box>
     </Box>
-    <AccordionIcon color="gray.400" />
+    <AccordionIcon color="gray.600" />
   </AccordionButton>
 );
 
@@ -79,7 +79,7 @@ const MetricCard = ({
       borderRadius="10"
       shadow="sm"
       border="1px solid"
-      borderColor="gray.100"
+      borderColor="gray.300"
       cursor="default"
       _hover={{ borderColor: `${color}.200`, shadow: "md" }}
       transition="all 0.15s"
@@ -106,7 +106,7 @@ const FeatureCard = ({
   description: string;
   color?: string;
 }) => (
-  <Box display="flex" alignItems="flex-start" gap="3" bg="white" border="1px solid" borderColor="gray.100" borderRadius="10" p="3" shadow="xs">
+  <Box display="flex" alignItems="flex-start" gap="3" bg="white" border="1px solid" borderColor="gray.300" borderRadius="10" p="3" shadow="xs">
     <Box bg={`${color}.100`} color={`${color}.600`} borderRadius="8" p="2" fontSize="1.1rem" display="flex" alignItems="center" flexShrink={0}>
       {icon}
     </Box>
@@ -124,7 +124,7 @@ export const ByCountryTabInfogram = () => {
     <Accordion allowMultiple defaultIndex={[]}>
 
       {/* Step 1 — Stats panels */}
-      <AccordionItem border="1px solid" borderColor="gray.100" borderRadius="12" mb="3" overflow="hidden">
+      <AccordionItem border="1px solid" borderColor="gray.300" borderRadius="14" mb="3" overflow="hidden">
         <StepButton
           number="1"
           title={t("help-c1-step1-title")}
@@ -155,7 +155,7 @@ export const ByCountryTabInfogram = () => {
       </AccordionItem>
 
       {/* Step 2 — Pie chart */}
-      <AccordionItem border="1px solid" borderColor="gray.100" borderRadius="12" mb="3" overflow="hidden">
+      <AccordionItem border="1px solid" borderColor="gray.300" borderRadius="14" mb="3" overflow="hidden">
         <StepButton
           number="2"
           title={t("help-c2-step2-title")}
@@ -171,7 +171,7 @@ export const ByCountryTabInfogram = () => {
       </AccordionItem>
 
       {/* Step 3 — Map + table */}
-      <AccordionItem border="1px solid" borderColor="gray.100" borderRadius="12" mb="3" overflow="hidden">
+      <AccordionItem border="1px solid" borderColor="gray.300" borderRadius="14" mb="3" overflow="hidden">
         <StepButton
           number="3"
           title={t("help-c3-step3-title")}

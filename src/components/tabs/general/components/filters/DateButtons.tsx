@@ -1,4 +1,4 @@
-import { Box, Button, Card } from "@chakra-ui/react";
+import { Box, Button } from "@chakra-ui/react";
 import { TFunction } from "i18next";
 import { useMemo } from "react";
 
@@ -69,34 +69,24 @@ export const DateButtons = ({
   if (defaultDates.length === 0) return null;
 
   return (
-    <Box borderRadius="12">
-      <Box display="flex" gap="2">
-        {defaultDates.map(({ label, callback, key }) => (
-          <Card
+    <Box display="flex" gap="2" flexWrap="wrap">
+      {defaultDates.map(({ label, callback, key }) => {
+        const active = isSameRange(startDate, callback);
+        return (
+          <Button
             key={key}
-            shadow="sm"
-            borderRadius="12"
-            justifyContent="center"
-            rounded="lg"
+            onClick={() => handleSetDate(callback)}
+            size="sm"
+            fontWeight="700"
+            variant={active ? "solid" : "outline"}
+            colorScheme={active ? "teal" : "gray"}
+            borderColor={active ? "teal.500" : "gray.300"}
+            color={active ? "white" : "gray.700"}
           >
-            <Button
-              onClick={() => handleSetDate(callback)}
-              size="sm"
-              border='none'
-              fontWeight="bold"
-              variant={isSameRange(startDate, callback) ? "solid" : "outline"}
-              colorScheme={isSameRange(startDate, callback) ? "teal" : undefined}
-              bg={isSameRange(startDate, callback) ? "teal.500" : undefined}
-              color={isSameRange(startDate, callback) ? "white" : undefined}
-              _hover={{
-                bg: isSameRange(startDate, callback) ? "teal.600" : "gray.100"
-              }}
-            >
-              {label}
-            </Button>
-          </Card>
-        ))}
-      </Box>
+            {label}
+          </Button>
+        );
+      })}
     </Box>
   );
 };

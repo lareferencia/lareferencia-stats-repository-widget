@@ -25,20 +25,31 @@ const RegionsSelector = ({
 
   return (
     <Box display="flex" flexWrap="wrap" gap="2">
-      {regions.map((region) => (
-        <Button
-          variant={regionSelected === region.name ? "solid" : "outline"}
-          p="1.5"
-          size="x"
-          key={region.name}
-          onClick={() => handleSelectRegion(region.name)}
-        >
-          {t(region.name)}
-          <Badge colorScheme="teal" ml="2" borderRadius="50px" px="2">
-            {region.countries.length}
-          </Badge>
-        </Button>
-      ))}
+      {regions.map((region) => {
+        const active = regionSelected === region.name;
+        return (
+          <Button
+            variant={active ? "solid" : "outline"}
+            colorScheme={active ? "teal" : "gray"}
+            borderColor={active ? "teal.500" : "gray.300"}
+            color={active ? "white" : "gray.700"}
+            size="sm"
+            key={region.name}
+            onClick={() => handleSelectRegion(region.name)}
+          >
+            {t(region.name)}
+            <Badge
+              bg={active ? "whiteAlpha.300" : "teal.50"}
+              color={active ? "white" : "teal.600"}
+              ml="2"
+              borderRadius="7px"
+              px="2"
+            >
+              {region.countries.length}
+            </Badge>
+          </Button>
+        );
+      })}
     </Box>
   );
 };

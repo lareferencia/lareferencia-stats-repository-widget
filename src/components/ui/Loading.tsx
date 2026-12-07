@@ -3,19 +3,16 @@ import { MoonLoader } from 'react-spinners';
 
 
 const Loading = () => {
-
   return (
-    <Box height='100vh' display='flex' justifyContent='center' alignItems='center'>
-       
-        <MoonLoader
-          color="#080a09"
-          cssOverride={{}}
-          size={40}
-          speedMultiplier={1}
-        />
-
+    <Box minH="320px" py="12" display="flex" justifyContent="center" alignItems="center">
+      <MoonLoader
+        color="#173c5c"
+        cssOverride={{}}
+        size={36}
+        speedMultiplier={1}
+      />
     </Box>
-  )
-}
+  );
+};
 
 export default Loading

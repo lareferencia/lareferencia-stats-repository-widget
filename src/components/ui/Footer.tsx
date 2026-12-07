@@ -4,17 +4,13 @@ import footerLogo from "../../assets/logo-la-referencia.png";
 
 export const Footer = () => {
   return (
-    <Card px="4" shadow="sm" borderRadius="12" >
-        <Box display='flex' alignItems='center' gap='2' py='4'>
-            <Box>
-                <Text as='span' fontSize='1rem'>
-                    Servicio provisto por
-                </Text>
-            </Box>
-            <Box> 
-                <Image src={footerLogo} alt="" w='60%'/>
-            </Box>
-        </Box>
+    <Card px="4" py="3" shadow="sm" borderRadius="14">
+      <Box display="flex" alignItems="center" justifyContent="space-between" gap="3">
+        <Text as="span" fontSize="0.85rem" fontWeight="600" color="gray.600">
+          Servicio provisto por
+        </Text>
+        <Image src={footerLogo} alt="LA Referencia" h="28px" objectFit="contain" />
+      </Box>
     </Card>
-  )
-}
+  );
+};

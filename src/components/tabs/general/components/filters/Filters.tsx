@@ -1,4 +1,4 @@
-import { Box } from "@chakra-ui/react";
+import { Box, Card } from "@chakra-ui/react";
 import { DateButtons } from "./DateButtons";
 import { LevelSelector } from "./LevelSelector";
 import { ScopeLabels } from "../../../../../interfaces/stadistics.interface";
@@ -32,8 +32,8 @@ export const Filters = ({
   dataEndDate
 }: FiltersProps) => {
   return (
-    <Box my="6">
-      <Box display="flex" justifyContent="space-between">
+    <Card my="4" px="4" py="3" borderRadius="14">
+      <Box display="flex" justifyContent="space-between" alignItems="center" flexWrap="wrap" gap="3">
         <Box display="flex" alignItems="center">
           <LevelSelector
             scopeLabels={scopeLabels}
@@ -52,7 +52,7 @@ export const Filters = ({
           dataEndDate={dataEndDate}
         />
       </Box>
-    </Box>
+    </Card>
   );
 };
 

@@ -39,29 +39,37 @@ export const CountriesList = ({ regionSelected, processedData, t }: Props) => {
         <Loading />
       ) : (
         <>
-          <Box as="ul" mt="8" display="flex" flexDir="column" gap="4">
-            <Text as="span" fontWeight="bold" fontSize="1.4rem">
+          <Box as="ul" mt="6" display="flex" flexDir="column" gap="2.5">
+            <Text as="span" fontWeight="750" fontSize="1.1rem" color="gray.800">
               {t("total-events-by-country")}
             </Text>
-            <Divider my="2" />
+            <Divider my="1" borderColor="gray.200" />
 
             {countriesToShow.map((country) => (
               <Box
                 key={country.name}
-                fontWeight="500"
-                fontSize="lg"
+                fontWeight="600"
+                fontSize="0.9rem"
                 as="li"
                 listStyleType="none"
+                display="flex"
+                justifyContent="space-between"
+                alignItems="center"
+                py="1"
               >
                 <Badge
-                  colorScheme="gray"
-                  fontSize="1rem"
-                  borderRadius="4px"
-                  px="10px"
+                  bg="gray.100"
+                  color="gray.800"
+                  fontSize="0.85rem"
+                  borderRadius="7px"
+                  px="2.5"
+                  py="0.5"
                 >
                   {country.name}
                 </Badge>
-                <span>- {formatNumber(country.value)}</span>
+                <Text as="span" fontWeight="700" color="teal.500">
+                  {formatNumber(country.value)}
+                </Text>
               </Box>
             ))}
           </Box>

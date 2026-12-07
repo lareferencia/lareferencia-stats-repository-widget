@@ -39,11 +39,13 @@ function getRootElement() {
   const shadowDom = div.attachShadow({ mode: "open" });
   // Crear un div en lugar de un body
   const container = document.createElement("div");
-  container.style.fontFamily = "'Poppins', sans-serif";
+  container.style.fontFamily =
+    'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  container.style.background = "#f3f6f8";
+  container.style.color = "#17212b";
   shadowDom.appendChild(container);
   const hostStyle = document.createElement("style");
-  hostStyle.textContent = `:host { all: initial; display: block; }
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');`;
+  hostStyle.textContent = `:host { all: initial; display: block; }`;
   shadowDom.prepend(hostStyle);
   return container;
 }

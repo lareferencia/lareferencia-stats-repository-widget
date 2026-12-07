@@ -1,10 +1,10 @@
 import {
+  Box,
   Card,
   Table,
   TableContainer,
   Tbody,
   Td,
-  Tfoot,
   Th,
   Thead,
   Tr,
@@ -29,9 +29,23 @@ export const ByCountryTable = ({
   t,
 }: ByCountryTableProps) => {
   return (
-    <Card padding="4" shadow="sm" borderRadius="12" mt={6}>
+    <Card padding="0" shadow="sm" borderRadius="14" mt={4} overflow="hidden">
+      <Box
+        display="flex"
+        justifyContent="space-between"
+        alignItems="center"
+        px="4"
+        py="3"
+        borderBottom="1px solid"
+        borderColor="gray.200"
+      >
+        <Box fontWeight="750" fontSize="1rem" color="gray.800">
+          {t("byCountry")}
+        </Box>
+        <CsvButton data={data} t={t} />
+      </Box>
       <TableContainer>
-        <Table variant="striped" colorScheme="gray" size="lg">
+        <Table variant="simple" colorScheme="gray" size="md">
           <Thead>
             <Tr>
               <Th>{t("country")}</Th>
@@ -42,8 +56,8 @@ export const ByCountryTable = ({
           </Thead>
           <Tbody>
             {processRawData(data).map((country) => (
-              <Tr key={country.name}>
-                <Td>{country.name}</Td>
+              <Tr key={country.name} _hover={{ bg: "gray.50" }}>
+                <Td fontWeight="600">{country.name}</Td>
                 {DEFAULT_EVENTS_LABELS.map((label, index) => (
                   <Td key={index}>
                     {formatNumber(country[label as keyof EventLabels] ?? 0)}
@@ -52,9 +66,6 @@ export const ByCountryTable = ({
               </Tr>
             ))}
           </Tbody>
-          <Tfoot display="flex" justifyContent="start" py="4">
-            <CsvButton data={data} t={t} />
-          </Tfoot>
         </Table>
       </TableContainer>
     </Card>

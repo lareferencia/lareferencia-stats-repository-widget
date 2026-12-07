@@ -63,24 +63,32 @@ export const GeneralPanels = ({
       label: eventLabels[DEFAULT_EVENTS_LABELS_KEYS.V as keyof EventLabels],
       value: data.views.value,
       icon: <FaRegEye />,
+      color: "purple.500",
+      iconBg: "purple.50",
     },
     {
       title: DEFAULT_EVENTS_LABELS_KEYS.D,
       label: eventLabels[DEFAULT_EVENTS_LABELS_KEYS.D as keyof EventLabels],
       value: data.downloads.value,
       icon: <LiaFileDownloadSolid />,
+      color: "blue.500",
+      iconBg: "blue.50",
     },
     {
       title: DEFAULT_EVENTS_LABELS_KEYS.O,
       label: eventLabels[DEFAULT_EVENTS_LABELS_KEYS.O as keyof EventLabels],
       value: data.outlinks.value,
       icon: <GiClick />,
+      color: "orange.600",
+      iconBg: "orange.50",
     },
     {
       title: DEFAULT_EVENTS_LABELS_KEYS.C,
       label: eventLabels[DEFAULT_EVENTS_LABELS_KEYS.C as keyof EventLabels],
       value: data.conversions.value,
       icon: <IoFunnel />,
+      color: "teal.500",
+      iconBg: "teal.50",
     },
   ];
 
@@ -94,30 +102,37 @@ export const GeneralPanels = ({
             md: "repeat(2, minmax(0px, 1fr))",
             lg: "repeat(5, minmax(0px, 1fr))",
           }}
-          gap="4"
+          gap="3"
         >
           {/* Total panel */}
-          <Card padding="4" shadow="sm" borderRadius="12">
+          <Card padding="4" shadow="sm" borderRadius="14">
             <Box
               display="flex"
               justifyContent="space-between"
-              alignItems="center"
+              alignItems="flex-start"
             >
-              <Grid>
-                <Box display="flex" gap="2">
+              <Grid gap="1">
+                <Box display="flex" alignItems="center" gap="1.5">
                   <Text
                     as="span"
                     fontWeight="600"
-                    color="gray"
-                    fontSize="1.1rem"
+                    color="gray.600"
+                    fontSize="0.875rem"
                   >
                     Total
                   </Text>
-                  <Tooltip label={t("tooltip-general-panel")} fontSize="md">
-                    <InfoIcon fontSize="12px" color="teal" />
+                  <Tooltip label={t("tooltip-general-panel")} fontSize="sm">
+                    <InfoIcon fontSize="12px" color="teal.500" />
                   </Tooltip>
                 </Box>
-                <Text as="span" fontWeight="700" fontSize="1.3rem">
+                <Text
+                  as="span"
+                  fontWeight="760"
+                  fontSize="1.75rem"
+                  letterSpacing="-0.03em"
+                  lineHeight="1.2"
+                  color="teal.500"
+                >
                   {formatNumber(
                     bucket.downloads.value +
                     bucket.views.value +
@@ -125,48 +140,61 @@ export const GeneralPanels = ({
                   )}
                 </Text>
               </Grid>
-              <Card
-                p="4"
-                bg="gray.100"
-                variant="elevated"
-                shadow="xs"
-                borderRadius="12"
+              <Box
+                p="2.5"
+                bg="teal.50"
+                color="teal.500"
+                borderRadius="10px"
+                fontSize="1.15rem"
+                display="flex"
+                alignItems="center"
+                justifyContent="center"
               >
                 <MdNumbers />
-              </Card>
+              </Box>
             </Box>
           </Card>
 
           {/* Event panels */}
           {panels.map((panel, index) => (
-            <Card padding="4" shadow="sm" borderRadius="12" key={index}>
+            <Card padding="4" shadow="sm" borderRadius="14" key={index}>
               <Box
                 display="flex"
                 justifyContent="space-between"
-                alignItems="center"
+                alignItems="flex-start"
               >
-                <Grid>
+                <Grid gap="1">
                   <Text
                     as="span"
                     fontWeight="600"
-                    color="gray"
-                    fontSize="1.1rem"
+                    color="gray.600"
+                    fontSize="0.875rem"
                   >
                     {panel.label}
                   </Text>
-                  <Text as="span" fontWeight="700" fontSize="1.3rem">
+                  <Text
+                    as="span"
+                    fontWeight="760"
+                    fontSize="1.75rem"
+                    letterSpacing="-0.03em"
+                    lineHeight="1.2"
+                    color={panel.color}
+                  >
                     {formatNumber(bucket[panel.title as PanelTitle].value)}
                   </Text>
                 </Grid>
-                <Card
-                  p="4"
-                  bg="gray.100"
-                  variant="elevated"
-                  shadow="xs"
-                  borderRadius="12"
+                <Box
+                  p="2.5"
+                  bg={panel.iconBg}
+                  color={panel.color}
+                  borderRadius="10px"
+                  fontSize="1.15rem"
+                  display="flex"
+                  alignItems="center"
+                  justifyContent="center"
                 >
                   {panel.icon}
-                </Card>
+                </Box>
               </Box>
             </Card>
           ))}

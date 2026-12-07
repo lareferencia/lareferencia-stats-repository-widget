@@ -37,6 +37,22 @@ const PieChart = ({ data, tabIndex, setCountry, t }: PieChartProps) => {
       
 
       const option = {
+        textStyle: {
+          fontFamily:
+            'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+        },
+        color: [
+          "#173c5c",
+          "#2f6f9f",
+          "#207a64",
+          "#d59a2a",
+          "#406797",
+          "#286b58",
+          "#bc7921",
+          "#6296b8",
+          "#4ea08b",
+          "#e2ae45",
+        ],
         tooltip: {
           trigger: "item",
         },
@@ -44,22 +60,24 @@ const PieChart = ({ data, tabIndex, setCountry, t }: PieChartProps) => {
           {
             name: t("pie-chart-title"),
             type: "pie",
-            radius: ["45%", "90%"],
+            radius: ["45%", "88%"],
             avoidLabelOverlap: true,
             itemStyle: {
-              borderRadius: 10,
+              borderRadius: 8,
+              borderColor: "#ffffff",
+              borderWidth: 2,
             },
             label: {
               show: true,
               fontWeight: "600",
-              color: "#395182",
-              fontSize: 13,
+              color: "#17212b",
+              fontSize: 12,
             },
             emphasis: {
               label: {
                 show: true,
                 fontWeight: "bold",
-                fontSize: 16,
+                fontSize: 15,
               },
             },
             data: pieDataWithFullNames,
@@ -89,8 +107,8 @@ const PieChart = ({ data, tabIndex, setCountry, t }: PieChartProps) => {
   };
 
   return (
-    <Box my={10}>
-      <Box id="pie-chart" ref={chartRef} height="450px"></Box>
+    <Box my={2}>
+      <Box id="pie-chart" ref={chartRef} height="420px"></Box>
     </Box>
   );
 };

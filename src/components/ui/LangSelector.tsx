@@ -22,15 +22,28 @@ const LangSelector = ({ i18n, t }: Props) => {
   };
 
   return (
-    <Box display="flex" alignItems="center">
+    <Box display="flex" alignItems="center" gap="1.5" color="gray.700">
       <GrLanguage />
       <Menu>
-        <MenuButton as={Button} variant="ghost" rightIcon={<ChevronDownIcon />}>
+        <MenuButton
+          as={Button}
+          size="sm"
+          variant="outline"
+          borderColor="gray.300"
+          color="gray.800"
+          rightIcon={<ChevronDownIcon />}
+        >
           {t(i18n.language)}
         </MenuButton>
-        <MenuList>
+        <MenuList borderRadius="14px" borderColor="gray.300" shadow="md">
           {languagues.map((lang) => (
-            <MenuItem key={lang} onClick={() => changeLanguage(lang)}>
+            <MenuItem
+              key={lang}
+              borderRadius="9px"
+              fontSize="sm"
+              fontWeight={i18n.language === lang ? "700" : "500"}
+              onClick={() => changeLanguage(lang)}
+            >
               {t(lang)}
             </MenuItem>
           ))}
