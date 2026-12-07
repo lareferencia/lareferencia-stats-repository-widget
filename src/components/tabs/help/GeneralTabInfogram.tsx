@@ -157,7 +157,7 @@ export const GeneralTabInfogram = () => {
     <Accordion allowMultiple defaultIndex={[]}>
 
       {/* Step 1 — Controls */}
-      <AccordionItem border="1px solid" borderColor="gray.300" borderRadius="14" mb="3" overflow="hidden">
+      <AccordionItem bg="white" border="1px solid" borderColor="gray.300" borderRadius="14" mb="3" overflow="hidden">
         <StepButton
           number="1"
           title={t("help-step1-title")}
@@ -175,7 +175,7 @@ export const GeneralTabInfogram = () => {
       </AccordionItem>
 
       {/* Step 2 — Metrics */}
-      <AccordionItem border="1px solid" borderColor="gray.300" borderRadius="14" mb="3" overflow="hidden">
+      <AccordionItem bg="white" border="1px solid" borderColor="gray.300" borderRadius="14" mb="3" overflow="hidden">
         <StepButton
           number="2"
           title={t("help-step2-title")}
@@ -211,7 +211,7 @@ export const GeneralTabInfogram = () => {
       </AccordionItem>
 
       {/* Step 3 — Chart */}
-      <AccordionItem border="1px solid" borderColor="gray.300" borderRadius="14" mb="3" overflow="hidden">
+      <AccordionItem bg="white" border="1px solid" borderColor="gray.300" borderRadius="14" mb="3" overflow="hidden">
         <StepButton
           number="3"
           title={t("help-step3-title")}

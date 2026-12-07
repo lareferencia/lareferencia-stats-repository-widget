@@ -98,10 +98,17 @@ export const theme = extendTheme({
         textTransform: "none",
         borderRadius: "9px",
       },
+      variants: {
+        outline: {
+          bg: "white",
+        },
+      },
     },
     Card: {
       baseStyle: {
         container: {
+          bg: "white",
+          "--card-bg": "#ffffff",
           borderWidth: "1px",
           borderColor: "gray.300",
           borderRadius: "14px",

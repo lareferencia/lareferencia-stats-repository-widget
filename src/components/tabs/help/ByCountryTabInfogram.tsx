@@ -124,7 +124,7 @@ export const ByCountryTabInfogram = () => {
     <Accordion allowMultiple defaultIndex={[]}>
 
       {/* Step 1 — Stats panels */}
-      <AccordionItem border="1px solid" borderColor="gray.300" borderRadius="14" mb="3" overflow="hidden">
+      <AccordionItem bg="white" border="1px solid" borderColor="gray.300" borderRadius="14" mb="3" overflow="hidden">
         <StepButton
           number="1"
           title={t("help-c1-step1-title")}
@@ -155,7 +155,7 @@ export const ByCountryTabInfogram = () => {
       </AccordionItem>
 
       {/* Step 2 — Pie chart */}
-      <AccordionItem border="1px solid" borderColor="gray.300" borderRadius="14" mb="3" overflow="hidden">
+      <AccordionItem bg="white" border="1px solid" borderColor="gray.300" borderRadius="14" mb="3" overflow="hidden">
         <StepButton
           number="2"
           title={t("help-c2-step2-title")}
@@ -171,7 +171,7 @@ export const ByCountryTabInfogram = () => {
       </AccordionItem>
 
       {/* Step 3 — Map + table */}
-      <AccordionItem border="1px solid" borderColor="gray.300" borderRadius="14" mb="3" overflow="hidden">
+      <AccordionItem bg="white" border="1px solid" borderColor="gray.300" borderRadius="14" mb="3" overflow="hidden">
         <StepButton
           number="3"
           title={t("help-c3-step3-title")}

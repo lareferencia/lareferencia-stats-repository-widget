@@ -41,7 +41,7 @@ function getRootElement() {
   const container = document.createElement("div");
   container.style.fontFamily =
     'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-  container.style.background = "#f3f6f8";
+  container.style.background = "transparent";
   container.style.color = "#17212b";
   shadowDom.appendChild(container);
   const hostStyle = document.createElement("style");
