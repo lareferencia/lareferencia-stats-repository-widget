@@ -30,8 +30,14 @@ const iconMap = {
   conversions: <IoFunnel />,
 };
 
+const styleMap: Record<keyof EventLabels, { color: string; bg: string }> = {
+  views: { color: "purple.500", bg: "purple.50" },
+  downloads: { color: "blue.500", bg: "blue.50" },
+  outlinks: { color: "orange.600", bg: "orange.50" },
+  conversions: { color: "teal.500", bg: "teal.50" },
+};
+
 export const ByCountryPanels = ({ country, eventLabels, t }: Props) => {
-  
   return (
     <Box>
       <Grid
@@ -40,76 +46,99 @@ export const ByCountryPanels = ({ country, eventLabels, t }: Props) => {
           md: "repeat(2, minmax(0px, 1fr))",
           lg: "repeat(5, minmax(0px, 1fr))",
         }}
-        gap="4"
+        gap="3"
       >
         {/* Total panel */}
-        <Card padding="4" shadow="sm" borderRadius="12">
+        <Card padding="4" shadow="sm" borderRadius="14">
           <Box
             display="flex"
             justifyContent="space-between"
-            alignItems="center"
+            alignItems="flex-start"
           >
-            <Grid>
-              <Box display="flex" gap="2">
-                <Text as="span" fontWeight="600" color="gray" fontSize="1.1rem">
+            <Grid gap="1" minW="0">
+              <Box display="flex" alignItems="center" gap="1.5">
+                <Text as="span" fontWeight="600" color="gray.600" fontSize="0.875rem">
                   { t("country") }
                 </Text>
                 <Tooltip
                   label={t("tooltip-by-country-panel")}
-                  fontSize="md"
+                  fontSize="sm"
                 >
-                  <InfoIcon fontSize="12px" color="teal" />
+                  <InfoIcon fontSize="12px" color="teal.500" />
                 </Tooltip>
               </Box>
-              <Text as="span" fontWeight="700" fontSize="1.1rem" overflow='hidden' whiteSpace='nowrap' isTruncated >
+              <Text
+                as="span"
+                fontWeight="760"
+                fontSize="1.35rem"
+                letterSpacing="-0.02em"
+                lineHeight="1.3"
+                color="teal.500"
+                overflow="hidden"
+                whiteSpace="nowrap"
+                isTruncated
+              >
                 {country.name}
               </Text>
             </Grid>
-            <Card
-              p="4"
-              bg="gray.100"
-              variant="elevated"
-              shadow="xs"
-              borderRadius="12"
+            <Box
+              p="2.5"
+              bg="teal.50"
+              color="teal.500"
+              borderRadius="10px"
+              fontSize="1.15rem"
+              display="flex"
+              alignItems="center"
+              justifyContent="center"
+              flexShrink={0}
             >
               <MdNumbers />
-            </Card>
+            </Box>
           </Box>
         </Card>
 
         {/* Event panels */}
-
-        {Object.keys(eventLabels).map((label, index) => (
-          <Card padding="4" shadow="sm" borderRadius="12" key={index}>
-            <Box
-              display="flex"
-              justifyContent="space-between"
-              alignItems="center"
-            >
-              <Grid>
-                <Text as="span" fontWeight="600" fontSize="1.1rem" color="gray">
-                  {eventLabels[label as keyof EventLabels]}
-                </Text>
-                <Text
-                  as="span"
-                  fontWeight='bold'
-                  fontSize='1.3rem'
-                >
-                  {formatNumber(country[label as keyof EventLabels] ?? 0)}
-                </Text>
-              </Grid>
-              <Card
-                p="4"
-                bg="gray.100"
-                variant="elevated"
-                shadow="xs"
-                borderRadius="12"
+        {Object.keys(eventLabels).map((label, index) => {
+          const key = label as keyof EventLabels;
+          const style = styleMap[key] || { color: "teal.500", bg: "teal.50" };
+          return (
+            <Card padding="4" shadow="sm" borderRadius="14" key={index}>
+              <Box
+                display="flex"
+                justifyContent="space-between"
+                alignItems="flex-start"
               >
-                {iconMap[label as keyof EventLabels]}
-              </Card>
-            </Box>
-          </Card>
-        ))}
+                <Grid gap="1">
+                  <Text as="span" fontWeight="600" fontSize="0.875rem" color="gray.600">
+                    {eventLabels[key]}
+                  </Text>
+                  <Text
+                    as="span"
+                    fontWeight="760"
+                    fontSize="1.75rem"
+                    letterSpacing="-0.03em"
+                    lineHeight="1.2"
+                    color={style.color}
+                  >
+                    {formatNumber(country[key] ?? 0)}
+                  </Text>
+                </Grid>
+                <Box
+                  p="2.5"
+                  bg={style.bg}
+                  color={style.color}
+                  borderRadius="10px"
+                  fontSize="1.15rem"
+                  display="flex"
+                  alignItems="center"
+                  justifyContent="center"
+                >
+                  {iconMap[key]}
+                </Box>
+              </Box>
+            </Card>
+          );
+        })}
       </Grid>
     </Box>
   );

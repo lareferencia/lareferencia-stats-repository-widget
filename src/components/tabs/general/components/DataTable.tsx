@@ -6,7 +6,6 @@ import {
   TableContainer,
   Tbody,
   Td,
-  Tfoot,
   Th,
   Thead,
   Tr,
@@ -54,9 +53,38 @@ export const DataTable = ({
   };
 
   return (
-    <Card padding="4" shadow="sm" borderRadius="12" mt={6}>
+    <Card padding="0" shadow="sm" borderRadius="14" mt={4} overflow="hidden">
+      <Box
+        display="flex"
+        justifyContent="space-between"
+        alignItems="center"
+        px="4"
+        py="3"
+        borderBottom="1px solid"
+        borderColor="gray.200"
+      >
+        <Box fontWeight="750" fontSize="1rem" color="gray.800">
+          {scopeLabels[activeScope as keyof ScopeLabels]}
+        </Box>
+        <Button
+          size="sm"
+          variant="outline"
+          colorScheme="teal"
+          onClick={() =>
+            handleDownloadCsv(
+              activeScope,
+              data,
+              t,
+              scopeLabels,
+              eventLabels
+            )
+          }
+        >
+          {t("csv-button")}
+        </Button>
+      </Box>
       <TableContainer>
-        <Table variant="striped" colorScheme="gray" size="lg">
+        <Table variant="simple" colorScheme="gray" size="md">
           <Thead>
             <Tr>
               <Th>{t("months")}</Th>
@@ -68,8 +96,8 @@ export const DataTable = ({
           <Tbody>
             {[...data.time.buckets].reverse()
               .map((bucket, index) => (
-                <Tr key={index}>
-                  <Td>
+                <Tr key={index} _hover={{ bg: "gray.50" }}>
+                  <Td fontWeight="600">
                     {new Date(bucket.key_as_string).toLocaleString(
                       `${t("calendar-lang")}`,
                       { month: "short", year: "numeric", timeZone: "UTC" }
@@ -92,61 +120,53 @@ export const DataTable = ({
               ))
               .slice(10 * pageIndex, 10 * (pageIndex + 1))}
           </Tbody>
-          <Tfoot display="flex" justifyContent="start" py="4">
-            <Tr>
-              <Td>
-                <Button
-                  onClick={() =>
-                    handleDownloadCsv(
-                      activeScope,
-                      data,
-                      t,
-                      scopeLabels,
-                      eventLabels
-                    )
-                  }
-                  colorScheme="teal"
-                >
-                  {t("csv-button")}
-                </Button>
-              </Td>
-            </Tr>
-          </Tfoot>
         </Table>
-        <Box display="flex" justifyContent="space-evenly">
-          <Box display="flex" gap="2">
-            <Button
-              variant="ghost"
-              onClick={() => setPageIndex(pageIndex - 1)}
-              isDisabled={pageIndex === 0}
-            >
-              <ChevronLeftIcon fontSize="1.5rem" />
-            </Button>
-            <Box display="flex" gap="2" alignItems="center">
-              {/* generate the page index buttons */}
-              {Array.from(
-                { length: Math.ceil(data.time.buckets.length / 10) },
-                (_, index) => (
-                  <Button
-                    key={index}
-                    variant={pageIndex === index ? "solid" : "outline"}
-                    onClick={() => setPageIndex(index)}
-                  >
-                    {index + 1}
-                  </Button>
-                )
-              )}
-            </Box>
+        {data.time.buckets.length > 10 && (
+          <Box
+            display="flex"
+            justifyContent="center"
+            py="3"
+            borderTop="1px solid"
+            borderColor="gray.200"
+          >
+            <Box display="flex" gap="1.5" alignItems="center">
+              <Button
+                size="sm"
+                variant="ghost"
+                onClick={() => setPageIndex(pageIndex - 1)}
+                isDisabled={pageIndex === 0}
+              >
+                <ChevronLeftIcon fontSize="1.25rem" />
+              </Button>
+              <Box display="flex" gap="1.5" alignItems="center">
+                {Array.from(
+                  { length: Math.ceil(data.time.buckets.length / 10) },
+                  (_, index) => (
+                    <Button
+                      key={index}
+                      size="sm"
+                      colorScheme={pageIndex === index ? "teal" : "gray"}
+                      variant={pageIndex === index ? "solid" : "outline"}
+                      borderColor={pageIndex === index ? "teal.500" : "gray.300"}
+                      onClick={() => setPageIndex(index)}
+                    >
+                      {index + 1}
+                    </Button>
+                  )
+                )}
+              </Box>
 
-            <Button
-              variant="ghost"
-              onClick={() => setPageIndex(pageIndex + 1)}
-              isDisabled={10 * (pageIndex + 1) >= data.time.buckets.length}
-            >
-              <ChevronRightIcon fontSize="1.5rem" />
-            </Button>
+              <Button
+                size="sm"
+                variant="ghost"
+                onClick={() => setPageIndex(pageIndex + 1)}
+                isDisabled={10 * (pageIndex + 1) >= data.time.buckets.length}
+              >
+                <ChevronRightIcon fontSize="1.25rem" />
+              </Button>
+            </Box>
           </Box>
-        </Box>
+        )}
       </TableContainer>
     </Card>
   );

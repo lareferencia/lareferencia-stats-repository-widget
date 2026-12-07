@@ -96,10 +96,21 @@ const MapChart = ({ processedData, regionSelected, t }: Props) => {
             0;
 
           const option = {
+            textStyle: {
+              fontFamily:
+                'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+            },
             title: {
               text: t(regionSelected),
               subtext: t("total-events-of-the-country"),
               left: "right",
+              textStyle: {
+                color: "#17212b",
+                fontWeight: 750,
+              },
+              subtextStyle: {
+                color: "#5b6976",
+              },
             },
             scaleLimit,
             tooltip: {
@@ -118,18 +129,21 @@ const MapChart = ({ processedData, regionSelected, t }: Props) => {
               max: maxValue,
               inRange: {
                 color: [
-                  "#62ccca",
-                  "#48c4c1",
-                  "#39b1ae",
-                  "#319795",
-                  "#297d7c",
-                  "#206462",
-                  "#1c5756",
-                  "#184a49",
-                  "#143d3c",
+                  "#dcecf4",
+                  "#bcd8e8",
+                  "#93bcd6",
+                  "#6296b8",
+                  "#40789e",
+                  "#2f6f9f",
+                  "#24567c",
+                  "#173c5c",
+                  "#102d45",
                 ],
               },
               text: ["High", "Low"],
+              textStyle: {
+                color: "#5b6976",
+              },
               calculable: true,
             },
             toolbox: {

@@ -16,7 +16,7 @@ export const ScopeButtons = ({ activeScope, setActiveScope, scopeLabels }: Scope
 
   return (
     
-    <Card shadow='sm' borderRadius='12' p='3' display='flex' gap='8' mt='1rem' flexWrap='wrap'>
+    <Card shadow='sm' borderRadius='14' p='3' display='flex' gap='8' mt='1rem' flexWrap='wrap'>
         <Menu>
           <MenuButton as={ Button } rightIcon={<ChevronDownIcon />} size='sm' variant='ghost' >
             { scopeLabels[activeScope as keyof ScopeLabels]}

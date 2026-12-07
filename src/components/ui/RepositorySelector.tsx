@@ -1,6 +1,5 @@
 import { useRef, useState } from "react";
 import {
-  Box,
   Button,
   Input,
   List,
@@ -64,13 +63,17 @@ const RepositorySelector = ({
         <Button
           isDisabled={!repositoriesList.length}
           variant="outline"
+          size="sm"
+          borderColor="gray.300"
+          color="gray.800"
+          _disabled={{ opacity: 0.75, cursor: "default", bg: "gray.50" }}
           rightIcon={<ChevronDownIcon />}
           onClick={isOpen ? onClose : onOpen}
         >
           {selectedRepository.label}
         </Button>
       </PopoverTrigger>
-      <PopoverContent w="320px">
+      <PopoverContent w="320px" borderRadius="14px" borderColor="gray.300" shadow="md">
         <PopoverBody p={2}>
           <Input
             ref={inputRef}
@@ -78,6 +81,8 @@ const RepositorySelector = ({
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             size="sm"
+            borderRadius="9px"
+            borderColor="gray.300"
             mb={2}
             autoFocus
           />

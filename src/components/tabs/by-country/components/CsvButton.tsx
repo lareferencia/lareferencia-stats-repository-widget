@@ -1,4 +1,4 @@
-import { Button, Td, Tr } from "@chakra-ui/react";
+import { Button } from "@chakra-ui/react";
 import { processRawData } from "../../../../utils/process-raw-data";
 import { TFunction } from "i18next";
 import { ByCountryStats } from "../../../../interfaces";
@@ -44,12 +44,8 @@ export const CsvButton = ({ data, t }: Props) => {
   };
 
   return (
-    <Tr>
-      <Td>
-        <Button onClick={handleDownloadCsv} colorScheme="teal">
-          {t("csv-button")}
-        </Button>
-      </Td>
-    </Tr>
+    <Button size="sm" variant="outline" colorScheme="teal" onClick={handleDownloadCsv}>
+      {t("csv-button")}
+    </Button>
   );
 };

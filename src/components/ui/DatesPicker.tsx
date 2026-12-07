@@ -177,15 +177,17 @@ export const DatesPicker = (props: DatesPickerProps) => {
     : t("select_interval");
 
   return (
-    <Box display="flex" gap="1.5">
+    <Box display="flex" gap="1.5" alignItems="center" flexWrap="wrap">
       <Box position="relative" display="flex" ref={startDateRef}>
         <Button
           variant="outline"
+          size="sm"
+          borderColor="gray.300"
+          color="gray.800"
           textAlign="center"
-          fontWeight="500"
+          fontWeight="600"
           as="span"
-          w="200px"
-          p="2"
+          w="190px"
           cursor="pointer"
           onClick={() => {
             if (pickerStart === null) {
@@ -199,31 +201,38 @@ export const DatesPicker = (props: DatesPickerProps) => {
 
         {isStartDateBoxVisible && (
           <Box
-            borderRadius="10px"
+            borderRadius="14px"
             width="320px"
-            height="220px"
+            p="3"
             position="absolute"
-            top="12"
+            top="10"
             backgroundColor="white"
-            border="1px solid #eae2e2"
+            border="1px solid"
+            borderColor="gray.300"
+            boxShadow="0 8px 24px rgba(16, 45, 69, 0.12)"
             zIndex="10"
           >
             <Box
               display="flex"
-              justifyContent="space-around"
+              justifyContent="space-between"
               alignItems="center"
-              p="1"
+              pb="2"
+              mb="2"
+              borderBottom="1px solid"
+              borderColor="gray.200"
             >
               <Button
                 variant="ghost"
+                size="sm"
                 leftIcon={<ArrowBackIcon />}
                 onClick={() => subtractStartDateYear()}
               ></Button>
-              <Text as="span" fontWeight="bold">
+              <Text as="span" fontWeight="700" color="gray.800">
                 {pickerStart?.year ?? calendarBaseYear}
               </Text>
               <Button
                 variant="ghost"
+                size="sm"
                 leftIcon={<ArrowForwardIcon />}
                 onClick={() => addStartDateYear()}
               ></Button>
@@ -240,7 +249,8 @@ export const DatesPicker = (props: DatesPickerProps) => {
                   w={"30%"}
                   key={month.id}
                   size="sm"
-                  variant="outline"
+                  colorScheme={pickerStart?.month === month.id ? "teal" : "gray"}
+                  variant={pickerStart?.month === month.id ? "solid" : "outline"}
                 >
                   {t(month.name)}
                 </Button>
@@ -253,11 +263,13 @@ export const DatesPicker = (props: DatesPickerProps) => {
       <Box position="relative" display="flex" ref={endDateRef}>
         <Button
           variant="outline"
+          size="sm"
+          borderColor="gray.300"
+          color="gray.800"
           textAlign="center"
-          fontWeight="500"
+          fontWeight="600"
           as="span"
-          w="200px"
-          p="2"
+          w="190px"
           cursor="pointer"
           onClick={() => {
             if (pickerEnd === null) {
@@ -270,31 +282,38 @@ export const DatesPicker = (props: DatesPickerProps) => {
         </Button>
         {isEndDateBoxVisible && (
           <Box
-            borderRadius="10px"
+            borderRadius="14px"
             width="320px"
-            height="220px"
+            p="3"
             position="absolute"
-            top="12"
+            top="10"
             backgroundColor="white"
-            border="1px solid #eae2e2"
+            border="1px solid"
+            borderColor="gray.300"
+            boxShadow="0 8px 24px rgba(16, 45, 69, 0.12)"
             zIndex="10"
           >
             <Box
               display="flex"
-              justifyContent="space-around"
+              justifyContent="space-between"
               alignItems="center"
-              p="1"
+              pb="2"
+              mb="2"
+              borderBottom="1px solid"
+              borderColor="gray.200"
             >
               <Button
                 variant="ghost"
+                size="sm"
                 leftIcon={<ArrowBackIcon />}
                 onClick={() => subtractEndDateYear()}
               ></Button>
-              <Text as="span" fontWeight="bold">
+              <Text as="span" fontWeight="700" color="gray.800">
                 {pickerEnd?.year ?? calendarBaseYear}
               </Text>
               <Button
                 variant="ghost"
+                size="sm"
                 leftIcon={<ArrowForwardIcon />}
                 onClick={() => addEndDateYear()}
               ></Button>
@@ -311,7 +330,8 @@ export const DatesPicker = (props: DatesPickerProps) => {
                   w={"30%"}
                   key={month.id}
                   size="sm"
-                  variant="outline"
+                  colorScheme={pickerEnd?.month === month.id ? "teal" : "gray"}
+                  variant={pickerEnd?.month === month.id ? "solid" : "outline"}
                 >
                   {t(month.name)}
                 </Button>
@@ -320,19 +340,22 @@ export const DatesPicker = (props: DatesPickerProps) => {
           </Box>
         )}
         {endDateError && (
-          <Text color="red.500" fontSize="xs" position="absolute" top="12" right="0">
+          <Text color="red.500" fontSize="xs" position="absolute" top="10" right="0">
             {endDateError}
           </Text>
         )}
       </Box>
 
       <Button
-        variant="ghost"
+        size="sm"
+        colorScheme={canConfirm ? "teal" : "gray"}
+        variant={canConfirm ? "solid" : "outline"}
+        borderColor="gray.300"
         onClick={handleRefreshClick}
         aria-label={canConfirm ? t("confirm_date_range") : t("select_interval")}
         title={canConfirm ? t("confirm_date_range") : t("select_interval")}
       >
-        <FaSyncAlt size="1.1rem" color={canConfirm ? "teal" : "gray"} />
+        <FaSyncAlt size="0.9rem" />
       </Button>
     </Box>
   );

@@ -87,7 +87,7 @@ const ByCountryTab = ({
               t={t}
             />
           )}
-          <Card padding="4" shadow="sm" borderRadius="12" my="6">
+          <Card padding="4" shadow="sm" borderRadius="14" my="4">
             <PieChart
               tabIndex={tabIndex}
               data={data}
@@ -95,7 +95,7 @@ const ByCountryTab = ({
               t={t}
             />
           </Card>
-          <Card padding="4" shadow="sm" borderRadius="12">
+          <Card padding="4" shadow="sm" borderRadius="14">
             <MapSectionContainer data={data} t={t} />
           </Card>
           <ByCountryTable data={data} eventLabels={eventLabels} t={t} />

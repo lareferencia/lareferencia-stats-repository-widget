@@ -7,7 +7,7 @@ import {
 
 import { useTranslation } from "react-i18next";
 
-import { Box } from "@chakra-ui/react";
+import { Box, Card } from "@chakra-ui/react";
 import Loading from "./components/ui/Loading";
 
 const ErrorView = React.lazy(() => import("./components/ui/ErrorView"));
@@ -146,19 +146,21 @@ import { Footer } from "./components/ui/Footer";
   }, [refresh, selectedRepository, fetchDataAsync]);
 
   return (
-    <>
-      <Box
+    <Box maxW="1444px" m="auto" fontWeight="400" p="4">
+      <Card
         display="flex"
+        flexDir="row"
         flexWrap="wrap"
         gap="2"
         justifyContent="space-between"
         alignItems="center"
         px="4"
-        pt="4"
-        maxW="1444px"
-        m="auto"
+        py="3"
+        mb="4"
+        borderRadius="14"
+        shadow="sm"
       >
-        <Box display="flex" gap="2" flexWrap="wrap">
+        <Box display="flex" gap="2" flexWrap="wrap" alignItems="center">
           <RepositorySelector
             repositoriesList={repositoriesList}
             selectedRepository={selectedRepository}
@@ -166,7 +168,7 @@ import { Footer } from "./components/ui/Footer";
             refresh={refresh}
             setRefresh={setRefresh}
           />
-           <DatesPicker
+          <DatesPicker
             maxSelectableDate={dataEndDate}
             onDateRangeConfirm={handleDateRangeConfirm}
             refresh={refresh}
@@ -176,9 +178,9 @@ import { Footer } from "./components/ui/Footer";
           />
         </Box>
         <LangSelector i18n={i18n} t={t} />
-      </Box>
+      </Card>
       {!error ? (
-        <Box maxW="1444px" m="auto" fontWeight="400" p="1rem">
+        <Box>
           {isLoading || !data ? (
             <Loading />
           ) : (
@@ -209,7 +211,7 @@ import { Footer } from "./components/ui/Footer";
           <ErrorView errorMessage={errorMessage} />
         </Suspense>
       )}
-    </>
+    </Box>
   );
 }
 

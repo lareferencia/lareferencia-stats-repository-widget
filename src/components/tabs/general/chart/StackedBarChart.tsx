@@ -102,32 +102,50 @@ const StackedBarChart = ({
       const sum = maxViews + maxDownloads + maxOutlinks;
 
       const option = {
+        textStyle: {
+          fontFamily:
+            'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+        },
         tooltip: {
           trigger: "axis",
           axisPointer: {
-            type: "cross",
+            type: "shadow",
           },
         },
         legend: {
-          show: false,
+          show: true,
+          bottom: 0,
+          icon: "circle",
+          itemWidth: 10,
+          itemHeight: 10,
+          itemGap: 18,
+          textStyle: {
+            color: "#5b6976",
+            fontSize: 12,
+            fontWeight: 600,
+          },
         },
         grid: {
           left: "2%",
-          top: "0%",
+          top: "4%",
           right: "2%",
-          bottom: "6%",
-          containLabel: false,
+          bottom: "12%",
+          containLabel: true,
         },
         yAxis: [
           {
             type: "value",
             max: sum,
-            name: "Total Access",
-            nameTextStyle: {
-              fontWeight: "bold",
-              fontSize: 13,
+            show: true,
+            splitLine: {
+              lineStyle: {
+                color: "#e8edf0",
+              },
             },
-            show: false,
+            axisLabel: {
+              color: "#5b6976",
+              fontSize: 11,
+            },
           },
           {
             type: "value",
@@ -142,7 +160,7 @@ const StackedBarChart = ({
             axisLine: {
               show: true,
               lineStyle: {
-                color: "#6e9ef1",
+                color: "#2f6f9f",
               },
             },
             axisLabel: {
@@ -154,6 +172,18 @@ const StackedBarChart = ({
         xAxis: {
           type: "category",
           data: xAxisData,
+          axisLine: {
+            lineStyle: {
+              color: "#e1e8ed",
+            },
+          },
+          axisTick: {
+            show: false,
+          },
+          axisLabel: {
+            color: "#5b6976",
+            fontSize: 12,
+          },
         },
         series: series,
       };
@@ -173,7 +203,7 @@ const StackedBarChart = ({
   }, [activeScope, tabIndex, data, scopeLabels, eventLabels, t]);
 
   return (
-    <Card shadow="sm" borderRadius="12" p="6">
+    <Card shadow="sm" borderRadius="14" p="6">
       {/* <DatePicker selected={startDate} onChange={(date) => setStartDate(date)} /> */}
       <div id="bar-chart" ref={chartRef} style={{ height: `500px` }}></div>
     </Card>

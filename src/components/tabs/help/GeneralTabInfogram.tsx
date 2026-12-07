@@ -31,10 +31,10 @@ const StepButton = ({
   subtitle: string;
   color: string;
 }) => (
-  <AccordionButton _hover={{ bg: "gray.50" }} borderRadius="12" px="4" py="3">
+  <AccordionButton _hover={{ bg: "gray.50" }} borderRadius="14" px="4" py="3">
     <Box display="flex" alignItems="center" gap="4" flex="1" textAlign="left">
       <Box
-        bg={color}
+        bg={`${color}.500`}
         color="white"
         borderRadius="full"
         w="36px"
@@ -53,12 +53,12 @@ const StepButton = ({
         <Text fontWeight="700" fontSize="0.9rem" color="gray.800" lineHeight="1.2">
           {title}
         </Text>
-        <Text fontSize="0.72rem" color="gray.400" lineHeight="1.3" mt="0.5">
+        <Text fontSize="0.78rem" color="gray.600" lineHeight="1.3" mt="0.5">
           {subtitle}
         </Text>
       </Box>
     </Box>
-    <AccordionIcon color="gray.400" />
+    <AccordionIcon color="gray.600" />
   </AccordionButton>
 );
 
@@ -79,7 +79,7 @@ const ControlChip = ({
     gap="3"
     bg="white"
     border="1px solid"
-    borderColor="gray.100"
+    borderColor="gray.300"
     borderRadius="10"
     p="3"
     shadow="xs"
@@ -124,7 +124,7 @@ const MetricCard = ({
       borderRadius="10"
       shadow="sm"
       border="1px solid"
-      borderColor="gray.100"
+      borderColor="gray.300"
       cursor="default"
       _hover={{ borderColor: `${color}.200`, shadow: "md" }}
       transition="all 0.15s"
@@ -157,7 +157,7 @@ export const GeneralTabInfogram = () => {
     <Accordion allowMultiple defaultIndex={[]}>
 
       {/* Step 1 — Controls */}
-      <AccordionItem border="1px solid" borderColor="gray.100" borderRadius="12" mb="3" overflow="hidden">
+      <AccordionItem border="1px solid" borderColor="gray.300" borderRadius="14" mb="3" overflow="hidden">
         <StepButton
           number="1"
           title={t("help-step1-title")}
@@ -175,7 +175,7 @@ export const GeneralTabInfogram = () => {
       </AccordionItem>
 
       {/* Step 2 — Metrics */}
-      <AccordionItem border="1px solid" borderColor="gray.100" borderRadius="12" mb="3" overflow="hidden">
+      <AccordionItem border="1px solid" borderColor="gray.300" borderRadius="14" mb="3" overflow="hidden">
         <StepButton
           number="2"
           title={t("help-step2-title")}
@@ -211,7 +211,7 @@ export const GeneralTabInfogram = () => {
       </AccordionItem>
 
       {/* Step 3 — Chart */}
-      <AccordionItem border="1px solid" borderColor="gray.100" borderRadius="12" mb="3" overflow="hidden">
+      <AccordionItem border="1px solid" borderColor="gray.300" borderRadius="14" mb="3" overflow="hidden">
         <StepButton
           number="3"
           title={t("help-step3-title")}
@@ -224,12 +224,12 @@ export const GeneralTabInfogram = () => {
             <Text fontSize="0.78rem" color="purple.700" lineHeight="1.5">{t("help-step3-info")}</Text>
           </Box>
           <Grid templateColumns={{ base: "1fr", sm: "repeat(2, 1fr)" }} gap="3">
-            <Card p="3" borderRadius="10" shadow="sm" border="1px solid" borderColor="gray.100">
+            <Card p="3" borderRadius="10" shadow="sm" border="1px solid" borderColor="gray.300">
               <Text fontWeight="600" fontSize="0.78rem" color="gray.500" mb="1">{t("help-step3-x-label")}</Text>
               <Text fontWeight="700" fontSize="0.85rem" color="gray.700">{t("help-step3-x-value")}</Text>
               <Text fontSize="0.72rem" color="gray.400" mt="1">{t("help-step3-x-desc")}</Text>
             </Card>
-            <Card p="3" borderRadius="10" shadow="sm" border="1px solid" borderColor="gray.100">
+            <Card p="3" borderRadius="10" shadow="sm" border="1px solid" borderColor="gray.300">
               <Text fontWeight="600" fontSize="0.78rem" color="gray.500" mb="1">{t("help-step3-y-label")}</Text>
               <Text fontWeight="700" fontSize="0.85rem" color="gray.700">{t("help-step3-y-value")}</Text>
               <Text fontSize="0.72rem" color="gray.400" mt="1">{t("help-step3-y-desc")}</Text>
